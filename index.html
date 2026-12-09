@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xvr — Photography & Film</title>
+<meta name="claude:search" content="A photography and film portfolio website with a large name header, a filterable masonry gallery of photos and videos, and a full-screen viewer. Placeholder tiles stand in for the owner’s work. Similar to Readymag-style personal portfolios.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#DDE3E6;--ink:#1B2A3A;--mute:#5B6B7A;--accent:#2F4BFF;--line:#B9C4CB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181F;--ink:#E6ECEF;--mute:#8FA0AD;--accent:#7C8EFF;--line:#27343F}}
+:root[data-theme="dark"]{--bg:#10181F;--ink:#E6ECEF;--mute:#8FA0AD;--accent:#7C8EFF;--line:#27343F}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:20px clamp(16px,3vw,40px)}
+header a{text-decoration:none;margin-left:20px}
+header a:hover{color:var(--accent)}
+h1{font:800 clamp(56px,17vw,260px)/.82 "Bricolage Grotesque",Impact,sans-serif;letter-spacing:-.045em;margin:2vw clamp(12px,3vw,40px) 0;overflow-wrap:anywhere}
+.intro{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;padding:28px clamp(16px,3vw,40px) 36px;border-bottom:1px solid var(--line)}
+.intro p{max-width:34ch;margin:0;color:var(--mute)}
+.filters{display:flex;gap:8px;padding:20px clamp(16px,3vw,40px);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.filters button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{columns:3 260px;column-gap:12px;padding:0 clamp(16px,3vw,40px) 60px}
+.tile{break-inside:avoid;margin:0 0 12px;position:relative;cursor:pointer;display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit}
+.tile .ph{width:100%;display:block;background:var(--c);aspect-ratio:var(--r)}
+.tile img{width:100%;display:block}
+.tile .cap{display:flex;justify-content:space-between;padding:6px 2px;font-size:14px;color:var(--mute)}
+.tile:hover .cap,.tile:focus-visible .cap{color:var(--accent)}
+.tile.hide{display:none}
+.play{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);border-radius:99px;padding:2px 12px;font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tile{animation:none}}
+footer{padding:40px clamp(16px,3vw,40px) 60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{font:800 clamp(28px,6vw,72px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-decoration:none}
+footer a:hover{color:var(--accent)}
+#lb{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+#lb.open{display:grid}
+#lb .bar{display:flex;justify-content:space-between;padding:14px 0}
+#lb button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 10px}
+#lb .stage{display:grid;place-items:center;min-height:0}
+#lb .stage>*{max-width:100%;max-height:100%;width:auto}
+#lb .big{height:min(70vh,100%);aspect-ratio:var(--r);background:var(--c);max-width:100%}
+#lb img{max-height:100%;object-fit:contain}
+#lb .info{padding:14px 0;color:var(--mute);display:flex;justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 12px;padding:8px clamp(16px,3vw,40px) 60px}
+.card{display:block;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.card .cv{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--c,var(--line))}
+.card b{display:block;margin-top:10px;font:800 clamp(24px,3vw,36px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.card span.m{color:var(--mute);font-size:14px}
+.card:hover b,.card:focus-visible b{color:var(--accent)}
+.vh{padding:8px clamp(16px,3vw,40px) 12px}
+.vh h2{font:800 clamp(40px,8vw,110px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:8px 0}
+.vh p{margin:0;color:var(--mute)}
+.back{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+.book{border:1px solid var(--ink);border-radius:99px;padding:4px 14px}
+</style>
+</head>
+<body>
+<header>
+  <strong>Xavier Lun-Armstead</strong>
+  <nav><a href="#" id="n-projects">Projects</a><a href="#all" id="n-all">All</a><a class="book" href="mailto:xavierlun08@gmail.com?subject=Shoot%20inquiry">Book a shoot</a></nav>
+</header>
+<h1>xvr</h1>
+<section class="intro">
+  <p>Xavier Lun-Armstead, photographer based in San Jose, California. Formerly Lun Lasting. Now shooting film too.</p>
+  <p>Events, portraits and everyday sets. Each project below is one shoot.</p>
+</section>
+<p id="note" style="padding:16px clamp(16px,3vw,40px) 0;color:var(--mute)" hidden></p>
+<main id="view"></main>
+<footer id="contact">
+  <a href="mailto:xavierlun08@gmail.com">xavierlun08@gmail.com</a>
+  <a href="https://instagram.com/xvr.ln">@xvr.ln</a>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Viewer">
+  <div class="bar"><button id="prev">Previous</button><button id="close">Close</button><button id="next">Next</button></div>
+  <div class="stage" id="stage"></div>
+  <div class="info"><span id="ttl"></span><span id="kind"></span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+var CLOUD="sjyofma8",BASE="https://res.cloudinary.com/"+CLOUD;
+/* ===== ADD A LINE PER SHOOT =====
+   tag   = the Cloudinary tag you give every photo/video from that shoot (lowercase, no spaces)
+   Newest shoot first. */
+var PROJECTS=[
+  {tag:"example-shoot",title:"Example shoot",type:"Event",date:"2026"}
+];
+var SAMPLE=[
+  {tag:"sample-one",title:"Sample event",type:"Event",date:"2026",items:[["photo","4/5","#C98B5B"],["photo","3/2","#3A4A6B"],["film","16/9","#1E2B3A"],["photo","2/3","#8FA3A0"],["photo","1/1","#A9B7C2"]]},
+  {tag:"sample-two",title:"Sample portraits",type:"Portraits",date:"2026",items:[["photo","2/3","#D2B48C"],["photo","3/4","#B5654A"],["photo","1/1","#7A8B6F"]]},
+  {tag:"sample-three",title:"Sample day out",type:"Day",date:"2025",items:[["photo","16/10","#4F6F8F"],["film","4/5","#6B3A3A"],["photo","4/5","#5A4A6B"]]}];
+var data={},view=document.getElementById("view"),note=document.getElementById("note"),lb=document.getElementById("lb"),stage=document.getElementById("stage");
+var lenis=null,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fx=!!(window.gsap&&window.Lenis&&window.ScrollTrigger)&&!reduce,bt=[],LB={list:[],i:0},fk="all";
+if(fx){
+  gsap.registerPlugin(ScrollTrigger);lenis=new Lenis({lerp:.09});
+  lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+  gsap.from("h1",{yPercent:35,letterSpacing:"0.12em",opacity:0,duration:1.4,ease:"expo.out"});
+  gsap.to("h1",{yPercent:-18,ease:"none",scrollTrigger:{trigger:"h1",start:"top top",end:"bottom top",scrub:true}});
+}
+function animateIn(){
+  bt.forEach(function(t){t.kill()});bt=[];if(!fx)return;
+  gsap.set(".rv",{clipPath:"inset(100% 0 0 0)"});
+  bt=ScrollTrigger.batch(".rv",{start:"top 94%",once:true,onEnter:function(b){
+    gsap.to(b,{clipPath:"inset(0% 0 0 0)",duration:1.1,stagger:.08,ease:"expo.out",clearProps:"clipPath"})}});
+}
+function get(type,tag){return fetch(BASE+"/"+type+"/list/"+tag+".json").then(function(r){return r.ok?r.json():{resources:[]}}).catch(function(){return {resources:[]}})}
+function conv(x,type,p){var v="/v"+x.version+"/"+x.public_id,vid=type==="video";
+  return {k:vid?"film":"photo",r:x.width+"/"+x.height,d:x.created_at,p:p.title,
+    thumb:vid?BASE+"/video/upload/so_0,f_jpg,w_900"+v+".jpg":BASE+"/image/upload/f_auto,q_auto,w_900"+v+"."+x.format,
+    full:vid?BASE+"/video/upload/q_auto"+v+".mp4":BASE+"/image/upload/f_auto,q_auto,w_2200"+v+"."+x.format}}
+Promise.all(PROJECTS.map(function(p){return Promise.all([get("image",p.tag),get("video",p.tag)]).then(function(a){
+  var it=a[0].resources.map(function(x){return conv(x,"image",p)}).concat(a[1].resources.map(function(x){return conv(x,"video",p)}));
+  it.sort(function(m,n){return m.d>n.d?1:-1});data[p.tag]=it})})).then(function(){
+  var n=0;PROJECTS.forEach(function(p){n+=data[p.tag].length});
+  if(!n){PROJECTS=SAMPLE;SAMPLE.forEach(function(p){data[p.tag]=p.items.map(function(a){return {k:a[0],r:a[1],c:a[2],p:p.title}})});
+    note.hidden=false;note.textContent="Showing sample projects. Tag your Cloudinary uploads with the tag from the PROJECTS list in index.html and they appear here."}
+  route()});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function media(w,cls){var m;if(w.thumb){m=el("img",cls);m.src=w.thumb;m.alt=w.p;m.loading="lazy";if(!cls)m.style.aspectRatio=w.r}
+  else{m=el("span",cls||"ph");m.style.setProperty("--c",w.c);m.style.setProperty("--r",w.r)}return m}
+function tile(w,list,i){var b=el("button","tile rv");if(w.k==="film")b.appendChild(el("span","play","Film"));
+  b.appendChild(media(w));b.setAttribute("aria-label",w.p+" "+(i+1));b.onclick=function(){openLB(list,i)};return b}
+function counts(items){var f=items.filter(function(x){return x.k==="film"}).length,p=items.length-f;
+  return p+(p===1?" photo":" photos")+(f?", "+f+(f===1?" film":" films"):"")}
+function head(t,sub,back){var h=el("div","vh");if(back){var b=el("button","back","All projects");b.onclick=function(){location.hash=""};h.appendChild(b)}
+  if(t)h.appendChild(el("h2","",t));if(sub)h.appendChild(el("p","",sub));return h}
+function setNav(k){document.getElementById("n-projects").removeAttribute("aria-current");document.getElementById("n-all").removeAttribute("aria-current");
+  var n=document.getElementById("n-"+k);if(n)n.setAttribute("aria-current","page")}
+function route(){var h=location.hash.slice(1);view.textContent="";fk="all";
+  var p=PROJECTS.filter(function(x){return x.tag===h})[0];
+  if(h==="all")renderAll();else if(p)renderProject(p);else renderProjects();
+  if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);animateIn()}
+function renderProjects(){setNav("projects");var g=el("div","cards");
+  PROJECTS.forEach(function(p){var it=data[p.tag]||[];if(!it.length)return;
+    var cover=it.filter(function(x){return x.k==="photo"})[0]||it[0],b=el("button","card rv");
+    var m=media(cover,"cv");if(cover.c)m.style.background=cover.c;b.appendChild(m);b.appendChild(el("b","",p.title));
+    b.appendChild(el("span","m",[p.type,p.date,counts(it)].filter(Boolean).join(", ")));
+    b.onclick=function(){location.hash=p.tag};g.appendChild(b)});
+  view.appendChild(g)}
+function renderProject(p){setNav("");var it=data[p.tag];view.appendChild(head(p.title,[p.type,p.date,counts(it)].filter(Boolean).join(", "),true));
+  var g=el("div","grid");it.forEach(function(w,i){g.appendChild(tile(w,it,i))});view.appendChild(g)}
+function renderAll(){setNav("all");view.appendChild(head("All work","Every photo and film, newest first."));
+  var all=[];PROJECTS.forEach(function(p){all=all.concat(data[p.tag]||[])});all.sort(function(a,b){return (b.d||"")>(a.d||"")?1:-1});
+  var f=el("div","filters");f.setAttribute("role","group");
+  ["all","photo","film"].forEach(function(k){var b=el("button","",k==="all"?"All":k==="photo"?"Photo":"Film");b.setAttribute("aria-pressed",fk===k);
+    b.onclick=function(){fk=k;draw()};f.appendChild(b)});view.appendChild(f);
+  var g=el("div","grid");view.appendChild(g);
+  function draw(){f.querySelectorAll("button").forEach(function(b,i){b.setAttribute("aria-pressed",["all","photo","film"][i]===fk)});
+    g.textContent="";var l=all.filter(function(w){return fk==="all"||w.k===fk});l.forEach(function(w,i){g.appendChild(tile(w,l,i))});animateIn()}
+  draw()}
+addEventListener("hashchange",route);
+function show(){var w=LB.list[LB.i],e;stage.textContent="";
+  if(w.k==="film"&&w.full){e=el("video");e.src=w.full;e.controls=true;e.autoplay=true;e.playsInline=true;e.style.maxHeight="100%"}
+  else if(w.full){e=el("img");e.src=w.full;e.alt=w.p}
+  else{e=el("div","big");e.style.setProperty("--c",w.c);e.style.setProperty("--r",w.r)}
+  stage.appendChild(e);document.getElementById("ttl").textContent=w.p;document.getElementById("kind").textContent=(LB.i+1)+" / "+LB.list.length}
+function openLB(l,i){LB.list=l;LB.i=i;show();lb.classList.add("open");if(lenis)lenis.stop();document.getElementById("close").focus()}
+function step(d){LB.i=(LB.i+d+LB.list.length)%LB.list.length;show()}
+function shut(){lb.classList.remove("open");if(lenis)lenis.start();stage.textContent=""}
+document.getElementById("prev").onclick=function(){step(-1)};
+document.getElementById("next").onclick=function(){step(1)};
+document.getElementById("close").onclick=shut;
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")shut();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+</script>
+</body>
+</html>
